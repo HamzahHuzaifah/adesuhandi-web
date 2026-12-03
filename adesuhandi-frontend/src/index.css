@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-teal-deep: #17353C;
+  --color-teal-dark: #0F252A;
+  --color-ivory: #F5F0E6;
+  --color-paper: #FAF8F4;
+  --color-gold: #C5A46D;
+  --color-sage: #758B7D;
+  --color-ink: #1C2628;
+  --color-muted: #5A696C;
+  --color-rule: #DDD5C7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle tactile paper grain overlay (flat print feel, zero gradients) */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Fine double hairline rule ala print editorial */
+.editorial-double-rule {
+  border-top: 1px solid #DDD5C7;
+  border-bottom: 1px solid #DDD5C7;
+  height: 5px;
+}
+
+/* Literary drop cap for long-form essays & journal stories */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-sans);
+  float: left;
+  font-size: 3.1rem;
+  line-height: 0.88;
+  padding-right: 0.6rem;
+  padding-top: 0.2rem;
+  color: #17353C;
+  font-weight: 600;
+}
+
+/* Animated editorial underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms ease;
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Soft Editorial Page Transition */
+@keyframes editorialPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-page-enter {
+  animation: editorialPageIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Gentle Scroll Reveal */
+.editorial-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.editorial-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-page-enter {
+    animation: none;
+  }
+  .editorial-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

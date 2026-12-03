@@ -1,0 +1,14 @@
+---
+deployment:
+  tasks:
+    # Sesuaikan CPANEL_USER dengan username cPanel hosting Anda
+    - export CPANEL_USER=adesuhandi
+    - export BACKEND_DIR=/home/$CPANEL_USER/adesuhandi-backend
+
+    # Pola Single-Domain (Pre-built di lokal, tanpa npm run build di server)
+    - /bin/mkdir -p $BACKEND_DIR/public
+    - /bin/mkdir -p $BACKEND_DIR/tmp
+    - /bin/cp -R adesuhandi-backend/* $BACKEND_DIR/
+    - /bin/cp -R adesuhandi-frontend/dist/* $BACKEND_DIR/public/
+    - /bin/chmod -R 755 $BACKEND_DIR/public
+    - /bin/touch $BACKEND_DIR/tmp/restart.txt
