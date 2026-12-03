@@ -28,7 +28,7 @@ import { AdminSettingsUsersPage } from './pages/admin/AdminSettingsUsersPage';
 export const App: React.FC = () => {
   return (
     <SiteProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           {/* Public Editorial Website */}
           <Route path="/" element={<Layout />}>
